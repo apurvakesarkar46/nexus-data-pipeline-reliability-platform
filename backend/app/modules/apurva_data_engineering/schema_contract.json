@@ -1,0 +1,63 @@
+{
+  "contract_version": "1.0.0",
+  "owner": "Apurva (Data Engineering Lead)",
+  "updated_at": "2026-12-26T00:00:00Z",
+  "datasets": {
+    "orders": {
+      "primary_key": "order_id",
+      "required_columns": [
+        "order_id",
+        "customer_id",
+        "product_id",
+        "order_date",
+        "quantity",
+        "unit_price",
+        "discount",
+        "source_system"
+      ],
+      "columns": {
+        "order_id": {"type": "string", "nullable": false, "aliases": ["ord_id", "orderId"]},
+        "customer_id": {"type": "string", "nullable": false, "aliases": ["cust_id", "customerId"]},
+        "product_id": {"type": "string", "nullable": false, "aliases": ["sku_id", "prod_id", "item_id"]},
+        "order_date": {"type": "datetime", "nullable": false, "aliases": ["order_ts", "created_at", "txn_date"]},
+        "quantity": {"type": "integer", "nullable": false, "min": 1, "aliases": ["qty", "order_qty"]},
+        "unit_price": {"type": "float", "nullable": false, "min": 0.01, "aliases": ["price", "item_price", "unit_cost"]},
+        "discount": {"type": "float", "nullable": false, "min": 0.0, "max": 0.9, "aliases": ["discount_rate", "disc"]},
+        "source_system": {"type": "string", "nullable": false, "aliases": ["source", "channel"]}
+      }
+    },
+    "payments": {
+      "primary_key": "payment_id",
+      "foreign_keys": {"order_id": "orders.order_id"},
+      "required_columns": [
+        "payment_id",
+        "order_id",
+        "amount",
+        "payment_status",
+        "payment_time"
+      ],
+      "columns": {
+        "payment_id": {"type": "string", "nullable": false, "aliases": ["pay_id", "txn_id"]},
+        "order_id": {"type": "string", "nullable": false, "aliases": ["ord_id", "reference_order_id"]},
+        "amount": {"type": "float", "nullable": false, "min": 0.0, "aliases": ["paid_amount", "payment_amount"]},
+        "payment_status": {"type": "string", "nullable": false, "enum": ["SUCCESS", "FAILED", "PENDING", "REFUNDED"], "aliases": ["status"]},
+        "payment_time": {"type": "datetime", "nullable": false, "aliases": ["paid_at", "payment_ts"]}
+      }
+    },
+    "inventory": {
+      "primary_key": "product_id",
+      "required_columns": [
+        "product_id",
+        "snapshot_date",
+        "available_quantity",
+        "warehouse_id"
+      ],
+      "columns": {
+        "product_id": {"type": "string", "nullable": false, "aliases": ["sku_id", "prod_id"]},
+        "snapshot_date": {"type": "date", "nullable": false, "aliases": ["as_of_date"]},
+        "available_quantity": {"type": "integer", "nullable": false, "min": 0, "aliases": ["avail_qty", "stock_qty"]},
+        "warehouse_id": {"type": "string", "nullable": false, "aliases": ["wh_id", "location_id"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+run_id,rule_name,checked_count,failed_count,status
+RUN-20261225-01,not_null_primary_keys,510,0,PASS
+RUN-20261225-01,positive_quantity,510,0,PASS
+RUN-INC01-PARTIAL,row_count_completeness,500,180,FAIL
+RUN-INC02-DUPLICATE,unique_order_id,518,18,FAIL
+RUN-INC03-RECON,payment_amount_reconciliation,500,60,FAIL
+RUN-INC04-SCHEMA,schema_contract_compliance,8,4,FAIL
+RUN-INC05-LATE,watermark_freshness_check,512,12,WARNING
+RUN-INC06-QUALITY,positive_quantity,522,8,FAIL
+RUN-INC06-QUALITY,valid_iso_order_date,522,7,FAIL
+RUN-INC06-QUALITY,valid_customer_product_fk,522,7,FAIL

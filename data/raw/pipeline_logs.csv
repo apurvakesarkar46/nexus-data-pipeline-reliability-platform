@@ -1,0 +1,10 @@
+timestamp,run_id,stage,severity,error_code,message
+2026-12-26T01:02:10Z,RUN-INC01-PARTIAL,ingest,INFO,,Read 500 records from orders_batch.csv into staging successfully.
+2026-12-26T01:07:12Z,RUN-INC01-PARTIAL,load_target,CRITICAL,DB_CONN_RESET,Target DB write interrupted at row 320/500: connection reset by peer. 180 rows missing; partial batch committed.
+2026-12-26T01:33:05Z,RUN-INC02-DUPLICATE,normalize_stage,WARNING,RETRY_TIMEOUT,Upstream timeout triggered automatic retry #1 for batch BATCH-ORD-20261226-01 without idempotency key check.
+2026-12-26T01:38:44Z,RUN-INC02-DUPLICATE,load_target,ERROR,DUP_BUSINESS_KEY,Detected 18 duplicate order_id keys in staging batch after retry replay.
+2026-12-26T02:04:40Z,RUN-INC03-RECON,match_orders,ERROR,PAY_RECON_MISMATCH,"Payment reconciliation mismatch: 500 expected paid orders vs 460 unique settled payments (28 missing, 12 failed, 20 amount mismatches, 8 duplicate payments)."
+2026-12-26T02:31:15Z,RUN-INC04-SCHEMA,schema_validate,CRITICAL,SCHEMA_DRIFT_ERR,"Schema contract mismatch on orders_drifted.csv: column 'product_id' renamed to 'sku_id', 'unit_price' type changed float->string, 'discount' removed, 'promo_code' added."
+2026-12-26T03:02:18Z,RUN-INC05-LATE,watermark_check,WARNING,LATE_DATA_DETECTED,12 records contain order_date earlier than last successful watermark 2026-12-25T23:59:59Z.
+2026-12-26T03:35:00Z,RUN-INC06-QUALITY,dq_check,ERROR,DQ_THRESHOLD_BREACH,"Data quality failure rate 4.21% (22/522) exceeds configured threshold 3.00%: 8 negative quantities, 7 invalid dates, 7 missing customer/product FKs."
+2026-12-25T01:05:55Z,RUN-20261225-01,publish_dashboard,INFO,,Daily orders ETL completed cleanly: 510/510 loaded.

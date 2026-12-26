@@ -1,0 +1,101 @@
+{
+  "platform": "NEXUS Data Pipeline Reliability Platform",
+  "organization": "NorthStar Retail Analytics",
+  "version": "1.0.0",
+  "source_paths": {
+    "raw_dir": "data/raw",
+    "staging_dir": "data/staging",
+    "recovery_dir": "data/recovery",
+    "scenarios_dir": "data/raw/scenarios",
+    "files": {
+      "pipeline_runs": "data/raw/pipeline_runs.csv",
+      "pipeline_tasks": "data/raw/pipeline_tasks.csv",
+      "pipeline_logs": "data/raw/pipeline_logs.csv",
+      "orders_batch": "data/raw/orders_batch.csv",
+      "payments_batch": "data/raw/payments_batch.csv",
+      "inventory_snapshot": "data/raw/inventory_snapshot.csv",
+      "data_quality_results": "data/raw/data_quality_results.csv"
+    }
+  },
+  "thresholds": {
+    "max_dq_failure_rate": 0.03,
+    "max_rejected_ratio": 0.05,
+    "partial_load_min_ratio": 0.90,
+    "payment_variance_tolerance_usd": 1.00,
+    "max_duplicate_ratio": 0.0,
+    "max_late_arrival_hours": 24,
+    "critical_variance_usd": 5000.00
+  },
+  "retry_limits": {
+    "max_auto_retries": 3,
+    "backoff_seconds": 30,
+    "idempotency_required": true
+  },
+  "watermark": {
+    "orders_last_successful_ts": "2026-12-25T23:59:59Z",
+    "payments_last_successful_ts": "2026-12-25T23:59:59Z",
+    "backfill_window_days": 7,
+    "late_arrival_grace_minutes": 120
+  },
+  "pipeline_dag": {
+    "orders_etl_daily": {
+      "criticality": 5.0,
+      "stages": ["ingest", "schema_validate", "normalize_stage", "dq_check", "load_target", "reconcile_payments", "publish_dashboard"],
+      "dependencies": {
+        "ingest": [],
+        "schema_validate": ["ingest"],
+        "normalize_stage": ["schema_validate"],
+        "dq_check": ["normalize_stage"],
+        "load_target": ["dq_check"],
+        "reconcile_payments": ["load_target"],
+        "publish_dashboard": ["reconcile_payments"]
+      }
+    },
+    "payments_reconciliation_daily": {
+      "criticality": 5.0,
+      "stages": ["ingest", "schema_validate", "match_orders", "variance_check", "publish_dashboard"],
+      "dependencies": {
+        "ingest": [],
+        "schema_validate": ["ingest"],
+        "match_orders": ["schema_validate"],
+        "variance_check": ["match_orders"],
+        "publish_dashboard": ["variance_check"]
+      }
+    },
+    "inventory_snapshot_hourly": {
+      "criticality": 3.5,
+      "stages": ["ingest", "schema_validate", "normalize_stage", "load_target"],
+      "dependencies": {
+        "ingest": [],
+        "schema_validate": ["ingest"],
+        "normalize_stage": ["schema_validate"],
+        "load_target": ["normalize_stage"]
+      }
+    },
+    "delivery_events_stream": {
+      "criticality": 3.0,
+      "stages": ["ingest", "watermark_check", "normalize_stage", "load_target", "publish_dashboard"],
+      "dependencies": {
+        "ingest": [],
+        "watermark_check": ["ingest"],
+        "normalize_stage": ["watermark_check"],
+        "load_target": ["normalize_stage"],
+        "publish_dashboard": ["load_target"]
+      }
+    }
+  },
+  "allowed_recovery_operations": [
+    "quarantine_invalid_records",
+    "deduplicate_staging_batch",
+    "partial_batch_replay",
+    "late_data_backfill",
+    "schema_contract_alignment",
+    "payment_reconciliation_flag"
+  ],
+  "synthetic_dataset_limitations": [
+    "All data is synthetically generated for NorthStar Retail Analytics academic demonstration.",
+    "Order, customer, payment, and product IDs do not map to real individuals or transactions.",
+    "Monetary amounts use synthetic USD unit prices with fixed random seed (seed=42) for reproducibility.",
+    "Scale is 600+ orders and 480+ payments (exceeding the 500/300 minimum) to demonstrate all 6 incidents quickly on local SQLite."
+  ]
+}

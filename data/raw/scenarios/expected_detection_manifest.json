@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "watermark_ts": "2026-12-25T23:59:59Z",
+  "generated_counts": {
+    "orders_total": 552,
+    "orders_clean": 500,
+    "orders_duplicate": 18,
+    "orders_late": 12,
+    "orders_dq_invalid": 22,
+    "payments_total": 480,
+    "inventory_total": 200,
+    "pipeline_runs": 12,
+    "pipeline_tasks": 61,
+    "pipeline_logs": 9,
+    "data_quality_results": 10
+  },
+  "expected_incidents": {
+    "INC-01": {
+      "category": "PARTIAL_LOAD",
+      "expected_severity": "Critical",
+      "missing_rows": 180
+    },
+    "INC-02": {
+      "category": "DUPLICATE_BATCH",
+      "expected_severity": "High",
+      "duplicate_keys": 18
+    },
+    "INC-03": {
+      "category": "PAYMENT_MISMATCH",
+      "expected_severity": "Critical",
+      "missing_payments": 28,
+      "failed_payments": 12,
+      "amount_mismatches": 20,
+      "duplicate_payments": 8
+    },
+    "INC-04": {
+      "category": "SCHEMA_DRIFT",
+      "expected_severity": "Critical",
+      "added": [
+        "promo_code"
+      ],
+      "removed": [
+        "discount"
+      ],
+      "renamed": {
+        "product_id": "sku_id"
+      },
+      "type_changed": [
+        "unit_price"
+      ]
+    },
+    "INC-05": {
+      "category": "LATE_ARRIVING_DATA",
+      "expected_severity": "Medium",
+      "late_rows": 12
+    },
+    "INC-06": {
+      "category": "DQ_THRESHOLD_BREACH",
+      "expected_severity": "High",
+      "failed_rows": 22
+    }
+  }
+}
