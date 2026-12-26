@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>NEXUS Automated Test Report</title>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background: #0b1220; color: #e2e8f0; margin: 0; padding: 32px; }
+  .wrap { max-width: 1180px; margin: auto; }
+  h1 { color: #60a5fa; margin-bottom: 6px; }
+  .meta { color: #94a3b8; margin-bottom: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .card { background: #111c33; border: 1px solid #1e2d4d; border-radius: 10px; padding: 18px; }
+  .card .label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .card .val { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #111c33; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #1e2d4d; font-size: 13px; }
+  th { background: #162442; color: #cbd5e1; }
+  .badge { padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+  .badge.pass { background: rgba(16,185,129,0.2); color: #34d399; }
+  .badge.fail, .badge.error { background: rgba(239,68,68,0.2); color: #f87171; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>NEXUS – Automated Testing &amp; Acceptance Report</h1>
+  <div class="meta">Generated: 2026-12-26T04:20:05.297837+00:00 | Pytest Exit Code: 0</div>
+  <div class="cards">
+    <div class="card"><div class="label">Total Tests</div><div class="val">25</div></div>
+    <div class="card"><div class="label">Passed</div><div class="val" style="color:#34d399">25</div></div>
+    <div class="card"><div class="label">Failed / Errors</div><div class="val" style="color:#34d399">0</div></div>
+    <div class="card"><div class="label">Pass Rate</div><div class="val" style="color:#60a5fa">100.0%</div></div>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th>Suite</th><th>Test</th><th>Status</th><th>Time</th><th>Details</th></tr></thead>
+    <tbody><tr><td>1</td><td><code>tests.test_acceptance</code></td><td><code>test_01_idempotent_batch_replay_no_duplicates</code></td><td><span class='badge pass'>PASS</span></td><td>4.112s</td><td>Passed all assertions.</td></tr>
+<tr><td>2</td><td><code>tests.test_acceptance</code></td><td><code>test_02_partial_load_safe_staging_recovery</code></td><td><span class='badge pass'>PASS</span></td><td>4.14s</td><td>Passed all assertions.</td></tr>
+<tr><td>3</td><td><code>tests.test_acceptance</code></td><td><code>test_03_schema_drift_detected</code></td><td><span class='badge pass'>PASS</span></td><td>0.013s</td><td>Passed all assertions.</td></tr>
+<tr><td>4</td><td><code>tests.test_acceptance</code></td><td><code>test_04_payment_reconciliation_exact_variance</code></td><td><span class='badge pass'>PASS</span></td><td>3.692s</td><td>Passed all assertions.</td></tr>
+<tr><td>5</td><td><code>tests.test_acceptance</code></td><td><code>test_05_late_arriving_data_watermark_and_backfill</code></td><td><span class='badge pass'>PASS</span></td><td>3.859s</td><td>Passed all assertions.</td></tr>
+<tr><td>6</td><td><code>tests.test_acceptance</code></td><td><code>test_06_two_approved_recovery_simulations_before_after</code></td><td><span class='badge pass'>PASS</span></td><td>4.264s</td><td>Passed all assertions.</td></tr>
+<tr><td>7</td><td><code>tests.test_acceptance</code></td><td><code>test_07_ai_disabled_deterministic_pipeline_continues</code></td><td><span class='badge pass'>PASS</span></td><td>3.989s</td><td>Passed all assertions.</td></tr>
+<tr><td>8</td><td><code>tests.test_acceptance</code></td><td><code>test_08_unapproved_or_rejected_action_cannot_execute</code></td><td><span class='badge pass'>PASS</span></td><td>3.588s</td><td>Passed all assertions.</td></tr>
+<tr><td>9</td><td><code>tests.test_ai_fallback</code></td><td><code>test_response_validator_accepts_valid_contract</code></td><td><span class='badge pass'>PASS</span></td><td>0.002s</td><td>Passed all assertions.</td></tr>
+<tr><td>10</td><td><code>tests.test_ai_fallback</code></td><td><code>test_response_validator_rejects_malformed_json</code></td><td><span class='badge pass'>PASS</span></td><td>0.0s</td><td>Passed all assertions.</td></tr>
+<tr><td>11</td><td><code>tests.test_ai_fallback</code></td><td><code>test_response_validator_blocks_destructive_sql</code></td><td><span class='badge pass'>PASS</span></td><td>0.001s</td><td>Passed all assertions.</td></tr>
+<tr><td>12</td><td><code>tests.test_ai_fallback</code></td><td><code>test_insufficient_evidence_returns_needs_investigation</code></td><td><span class='badge pass'>PASS</span></td><td>0.0s</td><td>Passed all assertions.</td></tr>
+<tr><td>13</td><td><code>tests.test_ai_fallback</code></td><td><code>test_diagnosis_api_works_in_fallback_mode</code></td><td><span class='badge pass'>PASS</span></td><td>3.756s</td><td>Passed all assertions.</td></tr>
+<tr><td>14</td><td><code>tests.test_approval</code></td><td><code>test_protected_endpoint_requires_jwt</code></td><td><span class='badge pass'>PASS</span></td><td>3.598s</td><td>Passed all assertions.</td></tr>
+<tr><td>15</td><td><code>tests.test_approval</code></td><td><code>test_unapproved_recovery_is_blocked</code></td><td><span class='badge pass'>PASS</span></td><td>3.787s</td><td>Passed all assertions.</td></tr>
+<tr><td>16</td><td><code>tests.test_approval</code></td><td><code>test_rejected_action_cannot_execute_and_is_audited</code></td><td><span class='badge pass'>PASS</span></td><td>3.856s</td><td>Passed all assertions.</td></tr>
+<tr><td>17</td><td><code>tests.test_incidents</code></td><td><code>test_all_six_incidents_detected</code></td><td><span class='badge pass'>PASS</span></td><td>4.305s</td><td>Passed all assertions.</td></tr>
+<tr><td>18</td><td><code>tests.test_incidents</code></td><td><code>test_priority_scoring_formula_normalized</code></td><td><span class='badge pass'>PASS</span></td><td>0.0s</td><td>Passed all assertions.</td></tr>
+<tr><td>19</td><td><code>tests.test_incidents</code></td><td><code>test_incidents_api_returns_ranked_list_with_evidence</code></td><td><span class='badge pass'>PASS</span></td><td>4.357s</td><td>Passed all assertions.</td></tr>
+<tr><td>20</td><td><code>tests.test_ingestion</code></td><td><code>test_supported_csv_loads_and_preserves_raw</code></td><td><span class='badge pass'>PASS</span></td><td>0.006s</td><td>Passed all assertions.</td></tr>
+<tr><td>21</td><td><code>tests.test_ingestion</code></td><td><code>test_invalid_file_extension_rejected</code></td><td><span class='badge pass'>PASS</span></td><td>0.003s</td><td>Passed all assertions.</td></tr>
+<tr><td>22</td><td><code>tests.test_ingestion</code></td><td><code>test_json_ingestion_supported</code></td><td><span class='badge pass'>PASS</span></td><td>4.33s</td><td>Passed all assertions.</td></tr>
+<tr><td>23</td><td><code>tests.test_ingestion</code></td><td><code>test_schema_drift_detects_all_four_drift_types</code></td><td><span class='badge pass'>PASS</span></td><td>0.012s</td><td>Passed all assertions.</td></tr>
+<tr><td>24</td><td><code>tests.test_reconciliation</code></td><td><code>test_payment_reconciliation_exact_counts_and_variance</code></td><td><span class='badge pass'>PASS</span></td><td>3.906s</td><td>Passed all assertions.</td></tr>
+<tr><td>25</td><td><code>tests.test_recovery</code></td><td><code>test_quarantine_and_deduplicate_simulations_with_scorecard</code></td><td><span class='badge pass'>PASS</span></td><td>4.137s</td><td>Passed all assertions.</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

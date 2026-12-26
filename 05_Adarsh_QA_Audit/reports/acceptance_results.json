@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-26T04:20:05.297837+00:00",
+  "acceptance_tests": [
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_01_idempotent_batch_replay_no_duplicates",
+      "status": "PASS",
+      "duration_seconds": 4.112,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_02_partial_load_safe_staging_recovery",
+      "status": "PASS",
+      "duration_seconds": 4.14,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_03_schema_drift_detected",
+      "status": "PASS",
+      "duration_seconds": 0.013,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_04_payment_reconciliation_exact_variance",
+      "status": "PASS",
+      "duration_seconds": 3.692,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_05_late_arriving_data_watermark_and_backfill",
+      "status": "PASS",
+      "duration_seconds": 3.859,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_06_two_approved_recovery_simulations_before_after",
+      "status": "PASS",
+      "duration_seconds": 4.264,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_07_ai_disabled_deterministic_pipeline_continues",
+      "status": "PASS",
+      "duration_seconds": 3.989,
+      "details": "Passed all assertions."
+    },
+    {
+      "module": "tests.test_acceptance",
+      "test_name": "test_08_unapproved_or_rejected_action_cannot_execute",
+      "status": "PASS",
+      "duration_seconds": 3.588,
+      "details": "Passed all assertions."
+    }
+  ],
+  "all_passed": true
+}
