@@ -15,12 +15,3 @@ Synthetic dataset generation (552 orders, 480 payments, 200 inventory), CSV/JSON
 2. Install Python dependencies: `pip install -r backend/requirements.txt`
 3. Start backend: `uvicorn app.main:app --reload` (from `backend/`)
 4. Run module tests: `pytest backend/tests/test_ingestion.py -v`
-
-### Windows PowerShell Git Commands
-```powershell
-git checkout -b feature/apurva-module
-git status
-git add backend/app/modules/apurva_data_engineering/ data/raw/
-git commit -m "Apurva: Implement data ingestion, synthetic datasets, staging, and schema contracts"
-git push -u origin feature/apurva-module
-```
